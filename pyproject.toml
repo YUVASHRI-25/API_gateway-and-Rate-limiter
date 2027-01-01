@@ -1,0 +1,6 @@
+[tool.pyright]
+extraPaths = ["backend/gateway"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend/gateway"]
+asyncio_default_fixture_loop_scope = "function"

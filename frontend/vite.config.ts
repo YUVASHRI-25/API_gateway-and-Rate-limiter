@@ -6,10 +6,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      "/health": "http://localhost:8000",
-      "/auth": "http://localhost:8000",
-      "/api": "http://localhost:8000",
-      "/admin": "http://localhost:8000"
+      "/health": "http://localhost:80",
+      "/auth": "http://localhost:80",
+      "/api": "http://localhost:80",
+      "/admin": "http://localhost:80"
     }
   }
 });

@@ -10,7 +10,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./backend/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gateway_user} -d ${POSTGRES_DB:-api_gateway}"]
       interval: 5s
@@ -36,7 +36,7 @@ services:
       - gateway_net
 
   user-service:
-    build: ./services/user_service
+    build: ./backend/services/user_service
     container_name: user_service
     ports:
       - "8001:8001"
@@ -44,7 +44,7 @@ services:
       - gateway_net
 
   product-service:
-    build: ./services/product_service
+    build: ./backend/services/product_service
     container_name: product_service
     ports:
       - "8002:8002"
@@ -52,7 +52,7 @@ services:
       - gateway_net
 
   order-service:
-    build: ./services/order_service
+    build: ./backend/services/order_service
     container_name: order_service
     ports:
       - "8003:8003"
@@ -60,7 +60,7 @@ services:
       - gateway_net
 
   payment-service:
-    build: ./services/payment_service
+    build: ./backend/services/payment_service
     container_name: payment_service
     ports:
       - "8004:8004"
@@ -68,7 +68,7 @@ services:
       - gateway_net
 
   gateway-1:
-    build: ./gateway
+    build: ./backend/gateway
     container_name: gateway_1
     environment: &gateway_env
       INSTANCE_ID: gateway-1
@@ -89,7 +89,7 @@ services:
       - gateway_net
 
   gateway-2:
-    build: ./gateway
+    build: ./backend/gateway
     container_name: gateway_2
     environment:
       <<: *gateway_env
@@ -103,7 +103,7 @@ services:
       - gateway_net
 
   gateway-3:
-    build: ./gateway
+    build: ./backend/gateway
     container_name: gateway_3
     environment:
       <<: *gateway_env
@@ -122,7 +122,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./backend/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - gateway-1
       - gateway-2

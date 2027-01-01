@@ -14,11 +14,11 @@ if (-not (Test-Path $Python)) {
 }
 
 $processes = @(
-    @{ Name = "User Service (8001)";    Dir = "services\user_service";    Port = 8001; App = "main:app" },
-    @{ Name = "Product Service (8002)"; Dir = "services\product_service"; Port = 8002; App = "main:app" },
-    @{ Name = "Order Service (8003)";   Dir = "services\order_service";   Port = 8003; App = "main:app" },
-    @{ Name = "Payment Service (8004)"; Dir = "services\payment_service"; Port = 8004; App = "main:app" },
-    @{ Name = "API Gateway (8000)";     Dir = "gateway";                  Port = 8000; App = "app.main:app" }
+    @{ Name = "User Service (8001)";    Dir = "backend\services\user_service";    Port = 8001; App = "main:app" },
+    @{ Name = "Product Service (8002)"; Dir = "backend\services\product_service"; Port = 8002; App = "main:app" },
+    @{ Name = "Order Service (8003)";   Dir = "backend\services\order_service";   Port = 8003; App = "main:app" },
+    @{ Name = "Payment Service (8004)"; Dir = "backend\services\payment_service"; Port = 8004; App = "main:app" },
+    @{ Name = "API Gateway (8000)";     Dir = "backend\gateway";                  Port = 8000; App = "app.main:app" }
 )
 
 foreach ($p in $processes) {

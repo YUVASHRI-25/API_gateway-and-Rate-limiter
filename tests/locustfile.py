@@ -5,7 +5,7 @@ from locust import HttpUser, between, task
 
 class BaseGatewayUser(HttpUser):
     abstract = True
-    host = os.getenv("LOCUST_HOST", "http://localhost:8000")
+    host = os.getenv("LOCUST_HOST", "http://localhost:80")
     wait_time = between(0.5, 1.5)
     test_user_id: int = 101
     token: str = ""

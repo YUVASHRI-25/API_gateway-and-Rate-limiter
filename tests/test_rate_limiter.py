@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 # Allow importing gateway `app` package when running pytest from project root
-GATEWAY_DIR = str(Path(__file__).resolve().parents[1] / "gateway")
+GATEWAY_DIR = str(Path(__file__).resolve().parents[1] / "backend" / "gateway")
 if GATEWAY_DIR not in sys.path:
     sys.path.insert(0, GATEWAY_DIR)
 
